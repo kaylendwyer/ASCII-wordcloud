@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Book to ASCII</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<h1> <div style="font-family: 'Courier New', Courier, monospace;font-size:14px;white-space: pre;background-color: #ffffff; color: #000000;"><div>       _,.--._             </div><div>     ,''     '\.           </div><div>    .'         \.,._       </div><div>    |           ''-'`b     </div><div> _,.|.              _|____ </div><div>,'                       '\</div><div>|     *book to ascii*     |</div><div>'.___        ____________ '</div><div>  ,`; ; //\\, // , ; ; ,   </div><div> ;  , ,// ,\\ \\ , ,  ;    </div><div>  ,;   \\; //;/ \,  ;      </div><div>;  , ;, \\ \\ √/\\ ,       </div><div>        // √/ ,  \\        </div><div>        √         √        </div></div></h1>
+
+<div class="box">
+  <h2>1. Load Your Text</h2>
+  <p>Pick one or more <b>.txt</b> files from your computer. Or paste text in the box.</p>
+  <input type="file" id="fileInput" multiple accept=".txt,text/plain">
+  <div class="filelist" id="fileList">No files loaded yet.</div>
+  <p class="hint">Or paste text here:</p>
+  <textarea id="pasteBox" rows="4" placeholder="Paste any text..."></textarea>
+</div>
+
+<div class="box">
+  <h2>2. Options</h2>
+  <table class="subgrid"><tr><td>
+
+  <div class="panel">
+    <h3>Counting</h3>
+    <label>Top words to show:
+      <input type="number" id="topN" value="40" min="1" max="500" size="4"></label><br>
+    <label>Minimum word length:
+      <input type="number" id="minLen" value="3" min="1" max="20" size="3"></label><br>
+    <label><input type="checkbox" id="lowercase" checked> Case-insensitive</label><br>
+    <label><input type="checkbox" id="stripNums" checked> Ignore pure numbers</label><br>
+    <label>Layout:
+      <select id="layout">
+        <option value="scatter">Scattered canvas</option>
+        <option value="cloud">Shuffled flow</option>
+        <option value="ranked">Ranked list</option>
+      </select></label><br>
+    <label>Canvas width (scatter):
+      <input type="number" id="canvasW" value="72" min="20" max="200" size="4"></label>
+  </div>
+
+  </td><td>
+
+  <div class="panel">
+    <h3>Stopwords (ignored)</h3>
+    <p class="hint">One per line or space/comma separated.</p>
+    <textarea id="stopwords" rows="8"></textarea>
+  </div>
+
+  </td></tr></table>
+
+  <div class="panel">
+    <h3>Symbol Legend (size buckets)</h3>
+    <p class="hint">One rule per line: <b>symbol = threshold</b>. The symbol wraps words whose count is at or above the threshold (highest threshold wins). In <b>Scattered canvas</b> mode the symbol is also repeated wider for more frequent words, so density reads visually rather than exactly. Each word appears once.</p>
+    <textarea id="legendCfg" rows="6">### = 50
+** = 20
+* = 8
+~ = 3
+. = 1</textarea>
+  </div>
+
+  <button onclick="generate()">Generate cloud</button>
+  <button onclick="resetDefaults()">Reset options</button>
+</div>
+
+<div class="box">
+  <h2>3. Your ASCII WordCloud</h2>
+  <div id="status" class="hint"></div>
+  <div id="cloud">.~*`nothing generated yet`*~.</div>
+  <p><b>Legend:</b></p>
+  <div id="legendOut">&mdash;</div>
+  <p><b>Top words:</b></p>
+  <div id="tableOut">&mdash;</div>
+</div>
+<footer><br>Credit to <a href="https://www.asciiart.eu/ascii-draw-studio/app">ASCII Draw Studio</a> for header.</footer>
+</body>
+</html>
